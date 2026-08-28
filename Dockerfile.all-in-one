@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY user-service /app/user-service
+COPY product-service /app/product-service
+COPY order-service /app/order-service
+COPY start.sh /app/start.sh
+
+EXPOSE 8001 8002 8003
+CMD ["/app/start.sh"]
